@@ -2,6 +2,8 @@
 
 PayPulse follows **10,000 synthetic Indian digital payments** from their initial outcome to any retry. The project answers where payments fail, how much payment value is affected, and how often a retry succeeds.
 
+**[Download the interactive Power BI report](powerbi/PayPulse.pbix)** and open it in Power BI Desktop.
+
 ![PayPulse dashboard preview with five KPIs and charts](powerbi/Dashboard_Preview.png)
 
 ## Business problem
@@ -50,5 +52,5 @@ python -m jupyterlab
 - Open [PayPulse_Analysis.ipynb](notebooks/PayPulse_Analysis.ipynb) in JupyterLab and select **Run All Cells** to follow the analysis step by step.
 - Open [PayPulse_Analysis.xlsx](excel/PayPulse_Analysis.xlsx) in Excel. It contains four worksheets, a filterable transaction table and a formula-driven dashboard.
 - To create a manual pivot table, select a cell in the **Payments** table and choose **Insert → PivotTable → New Worksheet**. Put **Payment_Method** in Rows, **Status** in Columns, and **Transaction_ID** in Values. Set Values to **Count**, then use **Show Values As → % of Row Total** to compare the failed share by method.
-- Use the [Dashboard Guide](powerbi/Dashboard_Guide.md) and [DAX measures](powerbi/DAX_Measures.md) to build the interactive report in Power BI Desktop. The dashboard image shows the intended layout.
+- Open [PayPulse.pbix](powerbi/PayPulse.pbix) in Power BI Desktop to explore the report with date, payment method and city slicers. The file includes the imported synthetic data. To refresh from your own copy, point its CSV source to [cleaned_transactions.csv](data/cleaned_transactions.csv). Use the [Dashboard Guide](powerbi/Dashboard_Guide.md) and [DAX measures](powerbi/DAX_Measures.md) to rebuild or review the report.
 - Review [Interview Preparation](Interview_Preparation.md) for the project walkthrough and CV bullets.
