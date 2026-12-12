@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 import pandas as pd
 
+from dashboard_preview import export_dashboard_preview
 from excel_report import export_excel
 
 
@@ -129,43 +130,10 @@ def export_charts(project_folder, transactions, kpis, methods, reasons, hourly, 
         fig.savefig(charts_folder / filename, dpi=115, facecolor="white")
         plt.close(fig)
 
-    fig = plt.figure(figsize=(15, 9), facecolor="#EEF4F7")
-    fig.add_artist(plt.Rectangle((0, .845), 1, .155, transform=fig.transFigure, color=NAVY))
-    fig.text(.045, .947, "PayPulse", color="white", fontsize=31, weight="bold")
-    fig.text(.046, .902, "Digital payment failure & retry analysis", color="#B4DADD", fontsize=13)
-    start = transactions["Date"].min().strftime("%d %b")
-    end = transactions["Date"].max().strftime("%d %b %Y")
-    fig.text(.955, .927, f"{start} – {end}  |  Synthetic data", ha="right", color="white", fontsize=11)
-
-    for index, label in enumerate(["Date · All dates", "Payment method · All", "City · All"]):
-        fig.text(.046 + index * .20, .816, label, color=NAVY, fontsize=10,
-                 bbox={"facecolor": "white", "edgecolor": LIGHT, "pad": 6})
-    values = [f"{kpis['Total Transactions']:,}", f"{kpis['Successful Transactions']:,}",
-              f"{kpis['Failed Transactions']:,}", f"{kpis['Payment Failure Rate']:.2%}",
-              f"₹{kpis['Initially Failed Payment Amount']:,.2f}"]
-    labels = ["Total transactions", "Successful transactions", "Failed transactions",
-              "Failure rate", "Failed payment value"]
-    for index, (label, value) in enumerate(zip(labels, values)):
-        left = .045 + index * .184
-        fig.add_artist(plt.Rectangle((left, .688), .172, .093,
-                                     transform=fig.transFigure, color="white"))
-        fig.text(left + .011, .747, label, color=NAVY, fontsize=10)
-        fig.text(left + .011, .71, value, color=TEAL, fontsize=17, weight="bold")
-
-    positions = [(.045, .375, .283, .285), (.351, .375, .283, .285), (.657, .375, .296, .285),
-                 (.045, .064, .589, .283), (.657, .064, .296, .283)]
-    margins = [.035, .075, .101, .045, .075]
-    for (chart, title, _), (left, bottom, width, height), margin in zip(charts, positions, margins):
-        fig.add_artist(plt.Rectangle((left, bottom), width, height,
-                                     transform=fig.transFigure, color="white", zorder=-1))
-        fig.text(left + .014, bottom + height - .034, title, color=NAVY, fontsize=11, weight="bold")
-        ax = fig.add_axes([left + margin, bottom + .057, width - margin - .019, height - .113])
-        draw_chart(ax, chart, kpis, methods, reasons, hourly, retries)
-
-    fig.text(.045, .027, "Static Power BI layout preview  •  Initial failures include transactions later recovered.",
-             color=NAVY, fontsize=9)
-    fig.savefig(project_folder / "powerbi" / "Dashboard_Preview.png", dpi=115)
-    plt.close(fig)
+    export_dashboard_preview(
+        project_folder / "powerbi" / "Dashboard_Preview.png",
+        transactions, kpis, methods, reasons, hourly, retries,
+    )
 
 
 if __name__ == "__main__":
